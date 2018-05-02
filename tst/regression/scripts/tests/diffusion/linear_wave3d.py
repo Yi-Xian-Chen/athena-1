@@ -21,46 +21,31 @@ def prepare(**kwargs):
 def run(**kwargs):
   arguments0 = ['output1/file_type=hst','output1/dt=0.01',
       'output2/file_type=vtk','output2/variable=prim','output2/dt=0.03',
-      #'time/cfl_number=0.3','time/tlim=3.0','time/nlim=-1',
-      'time/cfl_number=0.3','time/tlim=6.0','time/nlim=-1',
-      'mesh/nx1=64','mesh/x1min=0.0','mesh/x1max=3.0','mesh/ix1_bc=periodic','mesh/ox1_bc=periodic',
-      'mesh/nx2=32','mesh/x2min=0.0','mesh/x2max=1.5','mesh/ix2_bc=periodic','mesh/ox2_bc=periodic',
-      'mesh/nx3=32','mesh/x3min=0.0','mesh/x3max=1.5','mesh/ix3_bc=periodic', 'mesh/ox3_bc=periodic',
+      'time/cfl_number=0.3','time/tlim=3.0','time/nlim=-1',
+      'mesh/nx1=64','mesh/x1min=0.0','mesh/x1max=3.0','mesh/ix1_bc=periodic',
+      'mesh/ox1_bc=periodic',
+      'mesh/nx2=32','mesh/x2min=0.0','mesh/x2max=1.5','mesh/ix2_bc=periodic',
+      'mesh/ox2_bc=periodic',
+      'mesh/nx3=32','mesh/x3min=0.0','mesh/x3max=1.5','mesh/ix3_bc=periodic', 
+      'mesh/ox3_bc=periodic',
       'mesh/num_threads=1','mesh/refinement=none',
       'meshblock/nx1=64','meshblock/nx2=32','meshblock/nx3=32',
-      'hydro/iso_sound_speed=1.0',
-      #'problem/compute_error=false','problem/wave_flag=1',
-      'problem/compute_error=false','problem/wave_flag=0',
+      'hydro/gamma=1.666666666666667', 'hydro/iso_sound_speed=1.0',
+      # L-going slow wave
+      'problem/compute_error=false','problem/wave_flag=2',
       'problem/amp=1.0e-4','problem/vflow=0.0',
-      #'problem/nuiso=0.02','problem/coef_o=0.01']
-      'problem/nuiso=0.01','problem/coef_o=0.00','problem/kiso=0.01']
-  arguments = arguments0+['job/problem_id=DecayAlfven0']
+      'problem/nuiso=0.01','problem/coef_o=0.02','problem/kiso=0.02']
+  arguments = arguments0+['job/problem_id=DecayLinWave']
   athena.run('mhd/athinput.linear_wave3d', arguments)
-
-  # operator split viscosity only
-  arguments = arguments0+['problem/operator_split_viscosity=1',
-                          'job/problem_id=DecayAlfven1']
-  #athena.run('mhd/athinput.linear_wave3d', arguments)
-
-  # operator split Ohmic resistivity only
-  arguments = arguments0+['problem/operator_split_field_diffusion=1',
-                          'job/problem_id=DecayAlfven2']
-  #athena.run('mhd/athinput.linear_wave3d', arguments)
-
-  # operator split for both viscosity and Ohmic resistivity
-  arguments = arguments0+['problem/operator_split_field_diffusion=1',
-                          'problem/operator_split_viscosity=1',
-                          'job/problem_id=DecayAlfven3']
-  #athena.run('mhd/athinput.linear_wave3d', arguments)
 
 def analyze():
   ksqr = (2.0*np.pi)**2
-  rate = 0.5*(0.02+0.01)*ksqr #(nu+eta)*k^2/2 decay rate of Alfven wave
-  rate = 0.5*(0.01*4.0/3.0+0.01*4.0/15.0)*ksqr #(4nu/3+(gamma-1)^2/gamma*kappa)*k^2/2 decay rate of sound wave with thermal conduction
+  # fast mode decay rate = (19\nu/4+3\eta+3(\gamma-1)^2*kappa/gamma/4)*(2/15)*k^2
+  # slow mode decay rate = (4\nu/+3\eta/4+3(\gamma-1)^2*kappa/gamma/4)*(2/15)*k^2
+  rate = 2.0*(4.0*0.01+3.0*0.02/4.0+0.02*4.0/5.0)/15.0*ksqr #(4nu/3+(gamma-1)^2/gamma*kappa)*k^2/2 decay rate of sound wave with thermal conduction
 
-  basename='bin/DecayAlfven0.block0.out2.'
+  basename='bin/DecayLinWave.block0.out2.'
   nframe = 101
-  nframe = 201
   dumprate = 0.03
   max_vy = np.zeros(nframe)
   tt     = np.zeros(nframe)
