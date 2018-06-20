@@ -13,8 +13,9 @@ import numpy as np
 # List of time/integrator and time/xorder combinations to test:
 solvers = [('vl2', '2c'), ('vl2', '3'), ('rk2', '3c'),
            ('rk3', '4'), ('rk4', '4c'), ('ssprk5_4', '4')]
-# Matching above list of solver configurations, provide lower bounds on error metrics:
+# Matching above list of solver configurations, provide bounds on error metrics:
 # for each tested resolution (excluding lowest Nx1=16) and wave_flag
+# Upper bound on RMS-L1 errors:
 error_tols = [((1.4e-7, 4.6e-8, 1.1e-8, 2.5e-9), (1.1e-7, 3.7e-8, 9.3e-9, 2.2e-9)),
               ((9.6e-8, 2.4e-8, 5.8e-9, 1.5e-9), (4.5e-8, 1.1e-8, 2.6e-9, 6.4e-10)),
               ((3.7e-8, 1.1e-8, 2.7e-9, 6.7e-10), (4.8e-9, 2.0e-9, 5.3e-10, 1.4e-10)),
