@@ -1,6 +1,6 @@
 <comment>
 problem = Z-pinch; Magnetized Noh with axial and azimuthal field
-configure = --prob=magnoh -b --flux-hlle -hdf5 -h5double
+configure = --prob=magnoh -b --flux=hlle -hdf5 -h5double
 reference = Authored by A. Beresnyak. Mag Noh "Problem 3" from:
 
 # "Self-similar solutions for the magnetized Noh problem with axial and azimuthal field",
@@ -8,7 +8,7 @@ reference = Authored by A. Beresnyak. Mag Noh "Problem 3" from:
 # Phys. of Plasmas, in prep (2018)
 
 <job>
-problem_id  = magnoh    # problem ID: basename of output filenames
+problem_id  = MagNoh3    # problem ID: basename of output filenames
 
 <output1>
 file_type   = hst       # History data dump
