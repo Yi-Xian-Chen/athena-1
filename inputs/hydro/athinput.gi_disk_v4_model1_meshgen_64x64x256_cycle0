@@ -1,6 +1,6 @@
 <comment>
 problem   = V4 Model 1 nonuniform full-polar mesh with spherical self-gravity.
-configure = --prob=gi_disk_3d_eos_v4 --coord=spherical_polar --eos=general/helmholtz --nscalars=1 --nghost=2 --grav=sph -mpi -fft --include=/path/to/eigen3
+configure = --prob=gi_disk_3d_eos_v4 --coord=spherical_polar --eos=general/helmholtz --nscalars=1 --nghost=2 --grav=sph -mpi -fft -hdf5 --include=/path/to/eigen3
 
 <job>
 problem_id = gi_disk_v4_model1_meshgen_64x64x256_cycle0
@@ -8,6 +8,14 @@ problem_id = gi_disk_v4_model1_meshgen_64x64x256_cycle0
 <output1>
 file_type = hst
 dt = 1.0e-3
+
+<output2>
+# One volume dump per Omega^-1. "prim" includes rho, pressure, velocity,
+# self-gravity potential, and Ye (r0); user_out_var adds EOS/source diagnostics.
+file_type = hdf5
+variable  = prim,user_out_var
+dt        = 4.925639893961039e-2
+dcycle    = -1
 
 <time>
 cfl_number = 0.3
@@ -56,7 +64,7 @@ nx3 = 16
 dfloor               = 2.0e7
 pfloor               = 1.0e23
 efloor               = 5.0e23
-eos_file_name        = /Users/yixiancyhen/athena-1/data/eos/helm_table.dat
+eos_file_name        = data/eos/helm_table.dat
 eos_file_type        = helm
 helm_assume_defaults = true
 helm_ye_index        = 0
